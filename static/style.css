@@ -1,0 +1,75 @@
+body{
+    font-family:'Segoe UI';
+    background: linear-gradient(135deg,#002147,#0055aa);
+}
+
+.container{
+    width:600px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* Inputs */
+input, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+/* 🔥 SOLUCIÓN */
+input[type="checkbox"]{
+    width:auto;
+    margin:0;
+}
+
+/* Botón */
+button{
+    padding:15px;
+    width:100%;
+    background:#002147;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0055aa;
+    transform: scale(1.02);
+    transition: 0.2s;
+}
+
+/* FACULTADES */
+.facultad{
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    background:#f7f9fc;
+}
+
+label{
+    position: relative;
+    display: block;
+    width:100%; /* 🔥 importante */
+    box-sizing: border-box;
+    padding:10px;
+    padding-right:60px; /* espacio para el checkbox */
+    margin:5px 0;
+    border-radius:8px;
+    background:white;
+    border:1px solid #eee;
+    transition:0.2s;
+}
+
+/* 🔥 checkbox SIEMPRE en la misma posición */
+label input[type="checkbox"]{
+    position: absolute;
+    right:15px;
+    top:50%;
+    transform: translateY(-50%) scale(1.2);
+}

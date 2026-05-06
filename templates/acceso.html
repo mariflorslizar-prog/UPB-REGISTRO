@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Acceso Estudiantes</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                url("{{ url_for('static', filename='fondo.jpg') }}");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.contenedor{
+    width:350px;
+    margin:120px auto;
+    background: rgba(255,255,255,0.9);
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+input{
+    width:90%;
+    padding:12px;
+    margin:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:95%;
+    padding:12px;
+    background:#002147;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0055aa;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h2>Acceso {{ tipo }}</h2>
+
+<form method="POST">
+
+<input type="text" name="user" placeholder="Usuario"><br>
+<input type="password" name="pass" placeholder="Contraseña"><br>
+
+<button>Ingresar</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

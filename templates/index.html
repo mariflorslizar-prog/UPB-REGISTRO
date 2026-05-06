@@ -1,0 +1,116 @@
+<link rel="stylesheet" href="/static/style.css">
+<div style="text-align:center; margin-top:20px;">
+    <img src="/static/logo.png" style="width:120px;">
+</div>
+<div class="container">
+
+<form action="/registro" method="POST" autocomplete="off"> 
+<h2>Datos del Estudiante</h2>
+<select name="colegio" required>
+<option value="">Selecciona tu colegio</option>
+{% for c in colegios %}
+<option value="{{c[0]}}">{{c[0]}}</option>
+{% endfor %}
+</select>
+
+<input name="apellido_paterno" placeholder="Apellido Paterno" required autocomplete="off">
+<input name="apellido_materno" placeholder="Apellido Materno" required autocomplete="off">
+<input name="nombres" placeholder="Nombres" required autocomplete="off">
+<input name="celular" placeholder="Celular" required autocomplete="off">
+
+<select name="hermano" required>
+    <option value="">¿Tiene hermano en la universidad?</option>
+    <option value="Si">Sí</option>
+    <option value="No">No</option>
+</select>
+
+<h2>Datos del Padre/Madre</h2>
+
+<input name="nombre_padre" placeholder="Nombre" required autocomplete="off">
+<input name="apellido_padre" placeholder="Apellido" required autocomplete="off">
+
+<select name="relacion">
+<option>Padre</option>
+<option>Madre</option>
+<option>Otro</option>
+</select>
+
+<input name="celular_padre" placeholder="Celular Padre/Madre" required autocomplete="off">
+
+<h2>Carreras (máx 2)</h2>
+
+<!-- FACED -->
+<div class="facultad">
+<strong>FACULTAD DE CIENCIAS EMPRESARIALES Y DERECHO (FACED)</strong>
+
+<label><input type="checkbox" name="carrera" value="Administración de Empresas"> Administración de Empresas</label>
+<label><input type="checkbox" name="carrera" value="Comunicación"> Comunicación</label>
+<label><input type="checkbox" name="carrera" value="Derecho"> Derecho</label>
+<label><input type="checkbox" name="carrera" value="Economía"> Economía</label>
+<label><input type="checkbox" name="carrera" value="Ingeniería Comercial"> Ingeniería Comercial</label>
+<label><input type="checkbox" name="carrera" value="Ingeniería Financiera"> Ingeniería Financiera</label>
+<label><input type="checkbox" name="carrera" value="Marketing y Logística"> Marketing y Logística</label>
+<label><input type="checkbox" name="carrera" value="Diseño Gráfico"> Diseño Gráfico</label>
+<label><input type="checkbox" name="carrera" value="Psicología Organizacional"> Psicología Organizacional</label>
+<label><input type="checkbox" name="carrera" value="Relaciones y Negocios Internacionales"> Relaciones y Negocios Internacionales</label>
+<label><input type="checkbox" name="carrera" value="Analítica Gerencial de Datos"> Analítica Gerencial de Datos</label>
+</div>
+
+<!-- FIA -->
+<div class="facultad">
+<strong>FACULTAD DE INGENIERÍAS Y ARQUITECTURA (FIA)</strong>
+
+<label><input type="checkbox" name="carrera" value="Ingeniería Electromecánica"> Ingeniería Electromecánica</label>
+<label><input type="checkbox" name="carrera" value="Ingeniería Electrónica y Telecomunicaciones"> Ingeniería Electrónica y Telecomunicaciones</label>
+<label><input type="checkbox" name="carrera" value="Ingeniería Industrial y de Sistemas"> Ingeniería Industrial y de Sistemas</label>
+<label><input type="checkbox" name="carrera" value="Ingeniería Sistemas Computacionales"> Ingeniería Sistemas Computacionales</label>
+<label><input type="checkbox" name="carrera" value="Ingeniería de la Producción"> Ingeniería de la Producción</label>
+<label><input type="checkbox" name="carrera" value="Ingeniería Civil"> Ingeniería Civil</label>
+<label><input type="checkbox" name="carrera" value="Arquitectura"> Arquitectura</label>
+<label><input type="checkbox" name="carrera" value="Bioingeniería en Recursos Naturales"> Bioingeniería en Recursos Naturales</label>
+</div>
+
+<!-- OTROS -->
+<div class="facultad">
+<strong>OTROS</strong>
+<label><input type="checkbox" name="carrera" value="Otros"> Otros</label>
+</div>
+
+<button type="submit" style="
+background: linear-gradient(135deg,#002147,#0055aa);
+color:white;
+font-size:16px;
+padding:15px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+width:100%;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+margin-top:20px;
+">
+Registrar
+</button>
+
+</form>
+
+</div>
+
+<script>
+const c=document.querySelectorAll('input[name="carrera"]');
+c.forEach(x=>{
+x.addEventListener('change',()=>{
+let checked=document.querySelectorAll('input[name="carrera"]:checked');
+if(checked.length>2){
+x.checked=false;
+alert("Máximo 2 carreras");
+}
+});
+});
+</script>
+
+<style>
+button:hover{
+    transform: scale(1.03);
+    transition: 0.2s;
+}
+</style>

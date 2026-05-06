@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Estadísticas</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f4f6f9;
+    padding:40px;
+}
+
+.container{
+    width:90%;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:30px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+img{
+    width:100%;
+    border-radius:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#002147;
+    color:white;
+}
+
+h1{
+    color:#002147;
+}
+
+.pdf-btn{
+    background:#002147;
+    color:white;
+    padding:12px 20px;
+    text-decoration:none;
+    border-radius:10px;
+    display:inline-block;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Panel de Estadísticas</h1>
+
+<div class="card">
+<h2>Gráfico de Barras</h2>
+<img src="/static/grafico_barras.png">
+</div>
+
+<div class="card">
+<h2>Gráfico de Torta</h2>
+<img src="/static/grafico_torta.png">
+</div>
+
+<div class="card">
+
+<h2>Porcentaje por Carrera</h2>
+
+<table>
+
+<tr>
+<th>Carrera</th>
+<th>Cantidad</th>
+<th>Porcentaje</th>
+</tr>
+
+{% for carrera, cantidad in conteo.items() %}
+
+<tr>
+<td>{{ carrera }}</td>
+<td>{{ cantidad }}</td>
+<td>{{ porcentajes[carrera] }}%</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/pdf" class="pdf-btn">
+Descargar PDF
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

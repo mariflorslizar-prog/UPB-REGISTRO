@@ -1,0 +1,18 @@
+<h2>Link General WhatsApp</h2>
+
+<form method="POST">
+
+<input name="general" value="{{general}}" placeholder="Link general">
+
+<br><br>
+
+<h2>Links por Colegio</h2>
+
+{% for c in colegios %}
+<input name="col_{{c[0]}}" value="{{c[1]}}" placeholder="{{c[0]}}">
+<br>
+{% endfor %}
+
+<button type="submit">Guardar</button>
+
+</form>
